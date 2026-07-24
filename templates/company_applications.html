@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2 class="mb-4">
+    Applications for: <span class="text-primary">{{ drive.title }}</span>
+</h2>
+
+{% if applications %}
+<div class="table-responsive">
+    <table class="table table-hover align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>Student Name</th>
+                <th>Roll No</th>
+                <th>Branch</th>
+                <th>CGPA</th>
+                <th>Applied On</th>
+                <th>Status</th>
+                <th>Resume</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for app in applications %}
+            <tr>
+                <td>{{ app.student.full_name }}</td>
+                <td>{{ app.student.roll_number }}</td>
+                <td>{{ app.student.branch or '-' }}</td>
+                <td>{{ app.student.cgpa or '-' }}</td>
+                <td>{{ app.application_date.strftime('%d %b %Y') }}</td>
+                <td>
+                    <span class="badge bg-{{ 'success' if app.status in ['Selected', 'Shortlisted'] else 'warning' if app.status == 'Applied' else 'danger' }}">
+                        {{ app.status }}
+                    </span>
+                </td>\
+                <td>
+                    {% if app.student.resume_path %}
+                        <a href="{{ url_for('company_view_student_resume', student_id=app.student.id) }}" 
+                           class="btn btn-sm btn-primary" target="_blank">
+                            <i class="fas fa-download"></i> View Resume
+                        </a>
+                    {% else %}
+                        <span class="text-muted small">No Resume</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <form method="POST" action="{{ url_for('update_application', app_id=app.id) }}" class="d-flex gap-2">
+                        <select name="status" class="form-select form-select-sm">
+                            <option value="Applied" {{ 'selected' if app.status=='Applied' else '' }}>Applied</option>
+                            <option value="Shortlisted" {{ 'selected' if app.status=='Shortlisted' else '' }}>Shortlisted</option>
+                            <option value="Selected" {{ 'selected' if app.status=='Selected' else '' }}>Selected</option>
+                            <option value="Rejected" {{ 'selected' if app.status=='Rejected' else '' }}>Rejected</option>
+                        </select>
+                        <button type="submit" class="btn btn-sm btn-primary">Update</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="alert alert-info">
+    No applications received yet for this drive.
+</div>
+{% endif %}
+
+<a href="{{ url_for('company_drives') }}" class="btn btn-secondary mt-3">
+    ← Back to My Drives
+</a>
+{% endblock %}

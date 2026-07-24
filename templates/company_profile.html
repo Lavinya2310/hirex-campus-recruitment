@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2 class="mb-4"><i class="fas fa-building"></i> Company Profile</h2>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <form method="POST">
+            <div class="mb-3">
+                <label class="form-label fw-bold">Company Name</label>
+                <input type="text" value="{{ profile.company_name }}" class="form-control" readonly>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">HR Name</label>
+                    <input type="text" name="hr_name" value="{{ profile.hr_name or '' }}" class="form-control">
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">HR Contact Number</label>
+                    <input type="tel" name="hr_contact" value="{{ profile.hr_contact or '' }}" class="form-control">
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Website</label>
+                <input type="url" name="website" value="{{ profile.website or '' }}" class="form-control" placeholder="https://">
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                <i class="fas fa-save"></i> Update Profile
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

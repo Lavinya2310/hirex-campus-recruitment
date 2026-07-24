@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2 class="mb-4"><i class="fas fa-briefcase"></i> Placement Drives</h2>
+
+<!-- Available Drives -->
+<h4 class="mt-4 mb-3 text-success">Available Drives</h4>
+
+{% if available_drives %}
+<div class="row g-4">
+    {% for drive in available_drives %}
+    <div class="col-lg-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-body d-flex flex-column">
+                <h5 class="card-title">{{ drive.title }}</h5>
+                <p class="text-muted"><strong>Company:</strong> {{ drive.company.company_name }}</p>
+                <p class="small text-muted"><strong>Deadline:</strong> {{ drive.deadline.strftime('%d %b %Y') }}</p>
+
+                <div class="mt-auto">
+                    <button class="btn btn-primary w-100" data-bs-toggle="modal" data-bs-target="#driveModal{{ drive.id }}">
+                        View Details & Apply
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for each drive -->
+    <div class="modal fade" id="driveModal{{ drive.id }}" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">{{ drive.title }}</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p><strong>Company:</strong> {{ drive.company.company_name }}</p>
+                    <p><strong>Deadline:</strong> {{ drive.deadline.strftime('%d %b %Y') }}</p>
+
+                    <hr>
+                    <h6>Job Description</h6>
+                    <p>{{ drive.description }}</p>
+
+                    {% if drive.eligibility_criteria %}
+                    <h6>Eligibility Criteria</h6>
+                    <p>{{ drive.eligibility_criteria }}</p>
+                    {% endif %}
+                </div>
+                <div class="modal-footer">
+                    <form method="POST" action="{{ url_for('apply', drive_id=drive.id) }}">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-paper-plane"></i> Apply for this Drive
+                        </button>
+                    </form>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+{% else %}
+<div class="alert alert-info">No new drives available.</div>
+{% endif %}
+
+<!-- Applied Drives -->
+<h4 class="mt-5 mb-3 text-primary">My Applied Drives</h4>
+
+{% if applied_drives %}
+<div class="row g-4">
+    {% for app in applied_drives %}
+    <div class="col-lg-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h5>{{ app.drive.title }}</h5>
+                <p class="text-muted"><strong>Company:</strong> {{ app.drive.company.company_name }}</p>
+                <p><strong>Status:</strong> 
+                    <span class="badge bg-{{ 'success' if app.status in ['Selected','Shortlisted'] else 'warning' if app.status=='Applied' else 'danger' }}">
+                        {{ app.status }}
+                    </span>
+                </p>
+                <button class="btn btn-outline-primary mt-3" data-bs-toggle="modal" data-bs-target="#appliedModal{{ app.id }}">
+                    View Full Details
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Applied Drive -->
+    <div class="modal fade" id="appliedModal{{ app.id }}" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">{{ app.drive.title }}</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p><strong>Company:</strong> {{ app.drive.company.company_name }}</p>
+                    <p><strong>Applied On:</strong> {{ app.application_date.strftime('%d %b %Y') }}</p>
+                    <p><strong>Current Status:</strong> {{ app.status }}</p>
+                    <hr>
+                    <h6>Job Description</h6>
+                    <p>{{ app.drive.description }}</p>
+                    {% if app.drive.eligibility_criteria %}
+                    <h6>Eligibility Criteria</h6>
+                    <p>{{ app.drive.eligibility_criteria }}</p>
+                    {% endif %}
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+{% else %}
+<div class="alert alert-secondary">You haven't applied to any drives yet.</div>
+{% endif %}
+{% endblock %}

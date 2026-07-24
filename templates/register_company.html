@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center mt-4">
+    <div class="col-lg-6">
+        <div class="card shadow">
+            <div class="card-header bg-info text-white">
+                <h4><i class="fas fa-building"></i> Company Registration</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label>Company Name</label>
+                        <input type="text" name="company_name" class="form-control" placeholder="Enter comany name" required>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label>Username</label>
+                            <input type="text" name="username" class="form-control" placeholder="Enter username" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label>Email</label>
+                            <input type="email" name="email" class="form-control" placeholder="Enter email id" required>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label>HR Name</label>
+                            <input type="text" name="hr_name" class="form-control" placeholder="Enter HR's name">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label>HR Contact</label>
+                            <input type="tel" name="hr_contact" class="form-control" placeholder="Enter HR's contact">
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label>Website (optional)</label>
+                        <input type="url" name="website" class="form-control" placeholder="Enter website URL">
+                    </div>
+                    <div class="mb-3">
+                        <label>Password</label>
+                        <div class="input-group">
+                            <input type="password" name="password" id="password" class="form-control" placeholder="Enter password" required>
+                            <button class="btn btn-outline-secondary" type="button" id="togglePassword">
+                                <i class="fas fa-eye" id="eyeIcon"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-info w-100 text-white">Register Company</button>
+                </form>
+                <small class="text-muted mt-3 d-block">Note: Account will be activated after admin approval.</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const toggle = document.getElementById('togglePassword');
+    const pwd = document.getElementById('password');
+    const icon = document.getElementById('eyeIcon');
+
+    toggle.addEventListener('click', function() {
+        if (pwd.type === 'password') {
+            pwd.type = 'text';
+            icon.classList.remove('fa-eye');
+            icon.classList.add('fa-eye-slash');
+        } else {
+            pwd.type = 'password';
+            icon.classList.remove('fa-eye-slash');
+            icon.classList.add('fa-eye');
+        }
+    });
+});
+</script>
+{% endblock %}

@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row">
+
+    <div class="col-md-3 col-lg-2">
+        <div class="card shadow-sm sticky-top" style="top: 20px;">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0"><i class="fas fa-building"></i> Quick Actions</h5>
+            </div>
+            <div class="list-group list-group-flush">
+                <a href="{{ url_for('create_drive') }}" class="list-group-item list-group-item-action">
+                    <i class="fas fa-plus me-2"></i> Create New Drive
+                </a>
+                <a href="{{ url_for('company_drives') }}" class="list-group-item list-group-item-action">
+                    <i class="fas fa-list me-2"></i> View All Drives
+                </a>
+                <a href="{{ url_for('company_profile') }}" class="list-group-item list-group-item-action">
+                    <i class="fas fa-edit me-2"></i> Edit Company Profile
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="col-md-9 col-lg-10">
+        <h2 class="mb-4">
+            <i class="fas fa-tachometer-alt"></i> {{ profile.company_name }} Dashboard
+        </h2>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body text-center">
+                        <i class="fas fa-briefcase fa-3x text-primary mb-3"></i>
+                        <h5 class="text-muted">Drives Created</h5>
+                        <h2 class="fw-bold">{{ drives|length }}</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body text-center">
+                        <i class="fas fa-users fa-3x text-success mb-3"></i>
+                        <h5 class="text-muted">Total Applicants</h5>
+                        <h2 class="fw-bold">{{ total_applicants }}</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body text-center">
+                        <i class="fas fa-plus-circle fa-3x text-warning mb-3"></i>
+                        <h5 class="text-muted">Quick Post</h5>
+                        <a href="{{ url_for('create_drive') }}" class="btn btn-success w-100 mt-3">
+                            <i class="fas fa-plus"></i> New Drive
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chart -->
+        <div class="row mt-5">
+            <div class="col-12">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-light">
+                        <h5><i class="fas fa-chart-bar"></i> Applicants per Drive</h5>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="companyApplicantsChart" height="340"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+const driveTitles = {{ drive_titles | tojson | safe or [] }};
+const applicantCounts = {{ applicant_counts | tojson | safe or [] }};
+
+new Chart(document.getElementById('companyApplicantsChart'), {
+    type: 'bar',
+    data: {
+        labels: driveTitles.length ? driveTitles : ['No Drives Yet'],
+        datasets: [{
+            label: 'Number of Applicants',
+            data: applicantCounts.length ? applicantCounts : [0],
+            backgroundColor: '#22c55e'
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: { y: { beginAtZero: true, ticks: { stepSize: 1 }}}
+    }
+});
+</script>
+{% endblock %}
