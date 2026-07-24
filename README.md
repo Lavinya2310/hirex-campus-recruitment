@@ -50,6 +50,7 @@ Username: admin
 Password: admin123
 
 ### Project Structure
+```bash
 hirex/
 ├── app.py                  # Main application
 ├── models.py               # Database models
@@ -60,3 +61,4 @@ hirex/
 │   └── uploads/
 │       └── resumes/        # Student resumes
 └── templates/              # All HTML templates
+```
